@@ -23,6 +23,12 @@ public class ExtendingInterfaces {
     //  Hint:
     //    @FunctionalInterface
     //    interface Transformer<T> extends Function<T, T> { }
+    @FunctionalInterface
+    public interface Transformer<T> extends Function<T, T> {
+        default Transformer<T> andThenTransform(Transformer<T> after){
+            return input -> after.apply(this.apply(input));
+        }
+    }
 
 
     // TODO: 2 - Inside the Transformer interface, add a default method:
@@ -36,17 +42,17 @@ public class ExtendingInterfaces {
 
         // TODO: 3 - Create a Transformer<String> called 'trimmer' that trims
         //  whitespace from a string using String::trim or s -> s.trim().
-
+        Transformer<String> trimmer = String::trim;
 
         // TODO: 4 - Create a Transformer<String> called 'lowerCaser' that
         //  converts a string to lowercase.
-
+        Transformer<String> lowerCase = String::toLowerCase;
 
         // TODO: 5 - Chain 'trimmer' and 'lowerCaser' using andThenTransform()
         //  to create a Transformer<String> called 'cleanUp'. Apply it to
         //  "  HELLO WORLD  " and print the result.
         //  Expected: "hello world"
-
+        Transformer cleanUp = lowerCase.andThenTransform(trimmer);
 
         List<String> messyStrings = Arrays.asList(
                 "  Alice  ", "BOB", "  Charlie ", " DIANA  "
@@ -56,6 +62,7 @@ public class ExtendingInterfaces {
         //  messyStrings and collect the results into a new List<String>.
         //  Print the cleaned-up list.
         //  Hint: messyStrings.stream().map(cleanUp).collect(...)
+        System.out.println(messyStrings.stream().map(cleanUp).collect(Collectors.toList()));
 
     }
 }
