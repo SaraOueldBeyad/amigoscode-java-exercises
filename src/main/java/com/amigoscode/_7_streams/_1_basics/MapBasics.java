@@ -19,28 +19,37 @@ public class MapBasics {
 
         // TODO: 1 - Map 'names' to uppercase and print each result
         //           Use String::toUpperCase
-
+        names.stream().map(String::toUpperCase).forEach(System.out::println);
 
         // TODO: 2 - Map 'words' to their lengths (String -> Integer)
         //           Print each length
-
+        words.stream().map(String::length).forEach(System.out::println);
 
         // TODO: 3 - Map 'numbers' to their squares (n -> n * n)
         //           Print each squared value
-
+        numbers.stream().map(n -> n * n).forEach(System.out::println);
 
         // TODO: 4 - Map 'names' to greeting strings: "Hello, {name}!"
         //           where name should be capitalized (first letter uppercase, rest lowercase)
         //           Print each greeting
-
+        names.stream()
+                .map(
+                        n -> "Hello, %s!".formatted(
+                                n.toUpperCase().charAt(0) + n.toLowerCase().substring(1,n.length()))
+                )
+                .forEach(System.out::println);
 
         // TODO: 5 - Chain map and filter: take 'numbers', filter to keep only even numbers,
         //           then map each to its cube (n * n * n)
         //           Print each result
-
+        numbers.stream()
+                .filter(x -> x % 2 == 0)
+                .map(x -> x * x * x)
+                .forEach(System.out::println);
 
         // TODO: 6 - Map 'numberStrings' from String to Integer using Integer::parseInt
         //           Then collect to a List and print the list
-
+        List<Integer> list = numberStrings.stream().map(Integer::parseInt).collect(Collectors.toList());
+        System.out.println(list);
     }
 }
