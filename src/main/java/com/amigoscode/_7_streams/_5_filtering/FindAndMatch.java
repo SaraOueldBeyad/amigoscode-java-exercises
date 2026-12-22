@@ -29,36 +29,57 @@ public class FindAndMatch {
 
         // TODO: 1 - Use findFirst() to find the first number greater than 7 in 'numbers'
         //           Print the result
-
+        System.out.println(numbers.stream().filter(x -> x > 7).findFirst().get());
 
         // TODO: 2 - Use findAny() on a parallel stream of 'names' to find any name
         //           starting with a vowel (A, E, I, O, U)
         //           Print the result (may vary between runs due to parallelism)
-
+        System.out.println(
+                names.parallelStream().filter(name ->
+                        name.startsWith("A") ||
+                                name.startsWith("E") ||
+                                name.startsWith("I") ||
+                                name.startsWith("O") ||
+                                name.startsWith("U")
+                ).findAny().get()
+        );
 
         // TODO: 3 - Use allMatch() to check if all elements in 'evenNumbers' are even
         //           Print true or false
-
+        System.out.println(evenNumbers.stream().allMatch(x -> x % 2 == 0));
 
         // TODO: 4 - Use anyMatch() to check if at least one product in 'products'
         //           has a price over 500
         //           Print true or false
-
+        System.out.println(products.stream().anyMatch(
+                product -> product.price > 500
+        ));
 
         // TODO: 5 - Use noneMatch() to check that no product in 'products'
         //           has a negative price
         //           Print true or false
-
+        System.out.println(products.stream().noneMatch(
+                product -> product.price < 0
+        ));
 
         // TODO: 6 - Handle the Optional from findFirst() properly:
         //           Find the first product in "Furniture" category
         //           Use ifPresentOrElse to print the product name or "Not found"
-
+        products.stream().filter(
+                product -> product.category.equals("Furniture")
+        ).findFirst().ifPresentOrElse(
+                product -> System.out.println(product.name),
+                () -> System.out.println("Not found")
+        );
 
         // TODO: 7 - Combine filter + findFirst to search for a specific product:
         //           Find the first product with price between 100 and 300
         //           Use map to extract just the name, then orElse("Not found")
         //           Print the result
-
+        System.out.println(
+                products.stream().filter(
+                        product -> (product.price > 100) && (product.price < 300)
+                ).findFirst().map(product -> product.name).orElse("Not found")
+        );
     }
 }
