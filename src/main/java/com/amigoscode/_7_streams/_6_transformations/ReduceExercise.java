@@ -38,22 +38,38 @@ public class ReduceExercise {
         //           Total price for each order = price * quantity
         //           Map to total first, then reduce with Double::sum
         //           Print the result
-
+        System.out.println(
+                orders.stream()
+                        .map(order -> order.price * order.quantity())
+                        .reduce(Double::sum)
+                        .get()
+        );
 
         // TODO: 2 - Use reduce to build a comma-separated string from 'tags'
         //           Result should be: "java, streams, functional, programming, lambda"
         //           Use the single-argument reduce that returns Optional
-
+        System.out.println(
+                tags.stream()
+                        .reduce((s, s2) -> s + ", " + s2)
+                        .get()
+        );
 
         // TODO: 3 - Use reduce to find the most expensive product in 'products'
         //           Compare by price in the accumulator
         //           Print the product name and price
-
+        System.out.println(
+                products.stream()
+                        .reduce((p1, p2) -> p1.price > p2.price ? p1 : p2)
+                        .get()
+        );
 
         // TODO: 4 - Create a BinaryOperator<Order> variable that picks the order
         //           with the higher total value (price * quantity)
         //           Use this operator in reduce() and print the winning order
-
+        BinaryOperator<Order> orderBinaryOperator =
+                (o1, o2) -> (o1.price * o1.quantity()) > (o2.price * o2.quantity()) ?
+                        o1 : o2;
+        System.out.println(orders.stream().reduce(orderBinaryOperator).get());
 
         // TODO: 5 - Implement a collector-like operation with reduce:
         //           Use the 3-argument reduce(identity, accumulator, combiner)
@@ -61,6 +77,10 @@ public class ReduceExercise {
         //           Identity: 0, Accumulator: (sum, order) -> sum + order.quantity()
         //           Combiner: Integer::sum
         //           Print the total quantity
+        System.out.println(
+                orders.stream()
+                        .reduce(0, (sum, order) -> sum + order.quantity(), Integer::sum)
+        );
 
 
         // TODO: 6 - Use reduce with a combiner for a parallel stream:
@@ -68,6 +88,9 @@ public class ReduceExercise {
         //           Use the 3-argument reduce with identity 0.0,
         //           accumulator that adds price*quantity, and Double::sum as combiner
         //           Print the result
-
+        System.out.println(
+                orders.parallelStream()
+                        .reduce(0.0, (sum, order) -> sum + order.price * order.quantity(), Double::sum)
+        );
     }
 }
