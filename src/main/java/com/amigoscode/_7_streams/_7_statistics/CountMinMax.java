@@ -30,30 +30,62 @@ public class CountMinMax {
 
         // TODO: 1 - Count the number of employees with salary greater than 80000
         //           Use filter + count() and print the result
-
+        System.out.println(
+                employees.stream()
+                        .filter(employee -> employee.salary > 80_000)
+                        .count()
+        );
 
         // TODO: 2 - Find the employee with the lowest salary
         //           Use min() with Comparator.comparingDouble(Employee::salary)
         //           Print the employee's name and salary
-
+        Optional<Employee> min = employees.stream()
+                .min(Comparator.comparingDouble(Employee::salary));
+        System.out.println(min.get().name + " " + min.get().salary);
 
         // TODO: 3 - Find the employee with the highest salary
         //           Use max() with an appropriate comparator
         //           Print the employee's name and salary
-
+        Optional<Employee> max = employees.stream()
+                .max(Comparator.comparingDouble(Employee::salary));
+        System.out.println(max.get().name + " " + max.get().salary);
 
         // TODO: 4 - Use the Collectors.counting() collector to count all employees
         //           Print the result
-
+        System.out.println(
+                employees.stream()
+                        .collect(Collectors.counting())
+        );
 
         // TODO: 5 - Combine count with groupingBy: count employees per department
         //           Use Collectors.groupingBy with Collectors.counting() as downstream
         //           Print each department and its count
-
+        employees.stream()
+                .collect(Collectors.groupingBy(
+                        employee -> employee.department,
+                        Collectors.counting()
+                ))
+                .entrySet()
+                .forEach(
+                        entry -> System.out.println(
+                                entry.getKey() + " " + entry.getValue()
+                        )
+                );
 
         // TODO: 6 - Use Collectors.minBy and Collectors.maxBy to find the lowest
         //           and highest paid employees
         //           Print both results
+        System.out.println(
+                employees.stream()
+                        .collect(Collectors.minBy(Comparator.comparingDouble(Employee::salary)))
+                        .get()
+        );
+
+        System.out.println(
+                employees.stream()
+                        .collect(Collectors.maxBy(Comparator.comparingDouble(Employee::salary)))
+                        .get()
+        );
 
     }
 }
