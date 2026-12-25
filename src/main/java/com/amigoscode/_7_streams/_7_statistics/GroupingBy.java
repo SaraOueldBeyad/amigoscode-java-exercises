@@ -48,38 +48,74 @@ public class GroupingBy {
         // TODO: 1 - Group 'people' by city
         //           Result type: Map<String, List<Person>>
         //           Print each city and its list of people
-
+        people.stream()
+                .collect(Collectors.groupingBy(Person::city))
+                .forEach((s, people1) ->
+                {
+                    System.out.println(s + ":");
+                    System.out.println(people1);
+                });
 
         // TODO: 2 - Group 'orders' by status
         //           Print each status and its list of orders
-
+        orders.stream()
+                .collect(Collectors.groupingBy(Order::status))
+                .forEach((s, orders1) -> {
+                    System.out.println(s + ":");
+                    System.out.println(orders1);
+                });
 
         // TODO: 3 - Group 'words' by their first letter
         //           Hint: Use word.charAt(0) or word.substring(0, 1)
         //           Print each letter and its words
-
+        words.stream()
+                .collect(Collectors.groupingBy(word -> word.charAt(0)))
+                .forEach((character, strings) -> {
+                    System.out.println(character + ":");
+                    System.out.println(strings);
+                });
 
         // TODO: 4 - Group 'orders' by status and count how many orders per status
         //           Use Collectors.groupingBy with Collectors.counting() as downstream
         //           Print each status and its count
-
+        orders.stream()
+                .collect(Collectors.groupingBy(Order::status, Collectors.counting()))
+                .forEach((s, aLong) -> System.out.println(s + ": " + aLong));
 
         // TODO: 5 - Group 'orders' by status and sum the amounts per status
         //           Use Collectors.groupingBy with Collectors.summingDouble as downstream
         //           Print each status and its total amount
-
+        orders.stream()
+                .collect(Collectors.groupingBy(Order::status, Collectors.summingDouble(Order::amount)))
+                .forEach((s, aDouble) -> System.out.println(s + ": " + aDouble));
 
         // TODO: 6 - Group 'people' by city and collect names to a Set
         //           Use Collectors.groupingBy with Collectors.mapping + Collectors.toSet()
         //           Print each city and its set of names
-
+        people.stream()
+                .collect(Collectors.groupingBy(
+                        Person::city,
+                        Collectors.mapping(Person::name, Collectors.toSet())
+                ))
+                .forEach(
+                        (s, strings) ->
+                                System.out.println(s + ": " + strings)
+                );
 
         // TODO: 7 - Multi-level grouping: group 'people' by city, then by age range
         //           Age ranges: "Young" (< 25), "Adult" (25-35), "Senior" (> 35)
         //           Use nested groupingBy
         //           Hint: Create a helper method getAgeRange(int age)
         //           Print the result
-
+        people.stream()
+                .collect(Collectors.groupingBy(
+                        Person::city,
+                        Collectors.groupingBy(
+                                person -> getAgeRange(person.age())
+                        )
+                        )
+                )
+                .forEach((s, stringListMap) -> System.out.println(s + ": " + stringListMap));
     }
 
     // Helper method for TODO 7
