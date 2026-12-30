@@ -1,6 +1,7 @@
 package com.amigoscode._7_streams._11_understanding;
 
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
@@ -23,14 +24,28 @@ public class LazyStreams {
         //           then use findFirst() as terminal operation.
         //           Observe: not all elements are processed! Operations execute per-element.
         //           Print the result.
-
+        System.out.println(
+                names.stream()
+                        .peek(n -> System.out.println("Processing: " + n))
+                        .filter(n -> n.length() > 3)
+                        .peek(n -> System.out.println("After filter: " + n))
+                        .findFirst()
+                        .get()
+        );
 
         // TODO: 2 - Demonstrate short-circuiting with findFirst():
         //           Create a stream from 'numbers', use peek to print "Checking: " + number,
         //           filter for numbers > 5, then findFirst().
         //           Notice how the stream stops processing once the first match is found.
         //           Print how many elements were actually checked.
+        System.out.println(
+                numbers.stream()
+                        .peek(number -> System.out.println("Checking: " + number))
+                        .filter(n -> n > 5)
+                        .findFirst()
+                        .get()
 
+        );
 
         // TODO: 3 - Show that streams can only be consumed once:
         //           Create a Stream<String> variable from 'names'.
@@ -38,7 +53,17 @@ public class LazyStreams {
         //           Then try to call count() again on the same stream.
         //           Wrap the second call in a try-catch for IllegalStateException.
         //           Print the exception message.
-
+        Stream<String> myStream = names.stream();
+        System.out.println(
+                myStream.count()
+        );
+        try {
+            System.out.println(
+                    myStream.count()
+            );
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
 
         // TODO: 4 - Demonstrate that ordering of operations matters for performance:
         //           Approach 1: filter first, then map (efficient)
@@ -47,7 +72,22 @@ public class LazyStreams {
         //           numbers.stream().map(n -> n * n).filter(n -> n > 25)...
         //           Use peek() to count how many times map executes in each approach.
         //           Both give the same result but the first approach does less work.
-
+        List<Integer> collectAppr1 = numbers.stream()
+                .filter(n -> n > 5)
+                .map(n -> n * n)
+                .peek(n -> System.out.println("Mapped: " + n))
+                .collect(Collectors.toList());
+        System.out.println(
+                collectAppr1
+        );
+        List<Integer> collectAppr2 = numbers.stream()
+                .map(n -> n * n)
+                .peek(n -> System.out.println("Mapped: " + n))
+                .filter(n -> n > 25)
+                .collect(Collectors.toList());
+        System.out.println(
+                collectAppr2
+        );
 
         // TODO: 5 - Show the difference between intermediate and terminal operations:
         //           Create a stream pipeline with filter and map but NO terminal operation.
@@ -55,6 +95,20 @@ public class LazyStreams {
         //           Then add a terminal operation (e.g., collect) to a second pipeline
         //           with a peek that prints "This SHOULD print".
         //           Observe: without a terminal operation, nothing happens!
+        System.out.println(
+                numbers.stream()
+                        .filter(n -> n > 5)
+                        .map(n -> n * n)
+                        .peek(integer -> System.out.println("This should NOT print"))
+        );
+
+        System.out.println(
+                numbers.stream()
+                        .filter(n -> n > 5)
+                        .map(n -> n * n)
+                        .peek(integer -> System.out.println("This SHOULD print"))
+                        .collect(Collectors.toList())
+        );
 
     }
 }
